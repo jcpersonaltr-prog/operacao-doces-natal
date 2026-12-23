@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#161813">
 <meta property="og:title" content="Operação Doces de Natal">
+<meta property="og:url" content="https://jcpersonaltr-prog.github.io/operacao-doces-natal/">
+<meta property="og:image" content="https://jcpersonaltr-prog.github.io/operacao-doces-natal/puppet.png">
 <meta property="og:description" content="Uma surpresa do João Carvalho. Abertura: 24 de dezembro, às 21h30.">
 <meta name="robots" content="noindex,nofollow">
 <title>Operação Doces de Natal</title>
@@ -119,8 +121,11 @@ batota.addEventListener('click',()=>{clearTimeout(flashTimer);batota.classList.r
 function showVideo(data){const iframe=document.createElement('iframe');iframe.className='frame';iframe.title='Vídeo surpresa de Natal';iframe.src=data.embedUrl;iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen; accelerometer; gyroscope';iframe.setAttribute('allowfullscreen','');iframe.referrerPolicy='strict-origin-when-cross-origin';player.replaceChildren(iframe);watch.href=data.watchUrl;overlay.classList.add('active');document.getElementById('main').inert=true;closeBtn.focus()}
 function hideVideo(){overlay.classList.remove('active');player.replaceChildren();document.getElementById('main').inert=false;trigger.focus()}
 closeBtn.addEventListener('click',hideVideo);overlay.addEventListener('click',e=>{if(e.target===overlay)hideVideo()});window.addEventListener('keydown',e=>{if(e.key==='Escape'){if(overlay.classList.contains('active'))hideVideo();else if(batota.classList.contains('active'))batota.click()}});
-trigger.addEventListener('click',async()=>{if(opening)return;opening=true;trigger.disabled=true;error.textContent='';try{const data=await verifyTime();updateClock(data);if(!data.open){cheat();return}showVideo({embedUrl:'https://www.youtube-nocookie.com/embed/71A2Oh_Zc78?autoplay=1&playsinline=1&rel=0',watchUrl:'https://www.youtube.com/watch?v=71A2Oh_Zc78'})}catch{error.textContent='Não consegui confirmar a hora. Tenta novamente.'}finally{opening=false;trigger.disabled=false}});
-status();setInterval(drawClock,250);setInterval(status,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)status()});
+trigger.addEventListener('click',async(event)=>{if(!event.isTrusted||opening)return;opening=true;trigger.disabled=true;error.textContent='';try{const data=await verifyTime();updateClock(data);if(!data.open){cheat();return}showVideo({embedUrl:'https://www.youtube-nocookie.com/embed/71A2Oh_Zc78?autoplay=1&playsinline=1&rel=0',watchUrl:'https://www.youtube.com/watch?v=71A2Oh_Zc78'})}catch{error.textContent='Não consegui confirmar a hora. Tenta novamente.'}finally{opening=false;trigger.disabled=false}});
+function resetPlayer(){overlay.classList.remove('active');player.replaceChildren();watch.removeAttribute('href');document.getElementById('main').inert=false;opening=false;trigger.disabled=false;clearTimeout(flashTimer);batota.classList.remove('active')}
+window.addEventListener('pagehide',resetPlayer);
+window.addEventListener('pageshow',()=>{resetPlayer();status()});
+resetPlayer();status();setInterval(drawClock,250);setInterval(status,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)status()});
 
 const leftArm=document.getElementById('leftArm'),rightArm=document.getElementById('rightArm'),cordLeft=document.getElementById('cordLeft'),cordRight=document.getElementById('cordRight');
 function arm(el,cord,angle,cx,cy,wx,wy){
