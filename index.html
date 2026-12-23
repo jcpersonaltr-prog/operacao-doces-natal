@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#161813">
+<meta property="og:title" content="Operação Doces de Natal">
+<meta property="og:description" content="Uma surpresa do João Carvalho. Abertura: 24 de dezembro, às 21h30.">
+<meta name="robots" content="noindex,nofollow">
+<title>Operação Doces de Natal</title>
+<style>
+:root{color-scheme:dark;--cream:#fff2cf;--gold:#e5b969;--night:#171c17;--red:#d52c25;font-family:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+html{min-height:100%;background:#151b15}
+body{margin:0;min-height:100vh;min-height:100svh;color:var(--cream);background:radial-gradient(ellipse at 50% 30%,#3f5038 0%,#263426 38%,#151b16 76%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.27;background-image:radial-gradient(circle at 16% 18%,#efd794 1px,transparent 2px),radial-gradient(circle at 71% 21%,#efd794 1px,transparent 2px),radial-gradient(circle at 35% 63%,#efd794 1px,transparent 2px),radial-gradient(circle at 88% 55%,#efd794 1px,transparent 2px);background-size:139px 181px,177px 159px,199px 211px,181px 177px}
+main{width:min(100%,620px);min-height:100svh;margin:auto;padding:max(15px,env(safe-area-inset-top)) 19px max(19px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;position:relative}
+.ornament{display:flex;gap:11px;align-items:center;color:var(--gold);line-height:1;font-size:17px}
+.ornament:before,.ornament:after{content:"";display:block;width:45px;height:1px;background:linear-gradient(90deg,transparent,#e5b969)}
+.ornament:after{transform:rotate(180deg)}
+h1{font-size:clamp(29px,7vw,46px);font-weight:700;letter-spacing:-.045em;line-height:1.04;margin:7px 0 11px;text-shadow:0 3px 8px #0007}
+.when{font:600 clamp(12px,3.8vw,15px)/1.3 system-ui,sans-serif;letter-spacing:.085em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 11px;border:1px solid #e5b96965;border-radius:4px;background:#13191188;color:#f5dc9e;max-width:100%}
+.when span{font-size:1.05em}
+.when b{font-weight:800;color:#fff4d7}
+.stage{display:grid;place-items:center;position:relative;width:min(100%,445px);height:min(53svh,478px);min-height:255px;margin:4px auto 0;isolation:isolate}
+.stage:before{content:"";position:absolute;inset:10% 12% 0;z-index:-1;background:radial-gradient(ellipse,#f6d29f28,transparent 69%);filter:blur(16px)}
+.stage svg{overflow:visible;width:100%;height:100%;filter:drop-shadow(0 13px 10px #0006)}
+.status{font:600 13px/1.3 system-ui,sans-serif;color:#f7dca8;min-height:2.6em;margin:4px 0 11px;display:grid;gap:3px}
+#countdown{font-variant-numeric:tabular-nums;font-weight:800;font-size:16px;letter-spacing:.07em;color:#fff7e2}
+.danger{position:relative;cursor:pointer;border:none;outline-offset:6px;border-radius:19px;width:100%;max-width:460px;min-height:100px;padding:15px 20px;font:900 clamp(18px,5.1vw,30px)/1.1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:-.035em;color:#fff4dd;background:linear-gradient(173deg,#fb5c47 0%,#db322a 24%,#c9201f 65%,#a71717 100%);box-shadow:inset 0 2px 0 #ffb987b3,inset 0 0 0 3px #ffffff18,0 8px 0 #6c1416,0 15px 25px #0009;touch-action:manipulation;transition:transform 150ms,box-shadow 150ms;-webkit-tap-highlight-color:transparent}
+.danger:active{transform:translateY(6px);box-shadow:inset 0 2px 0 #ffb987b3,0 2px 0 #6c1416,0 6px 12px #0009}
+.danger:focus-visible,.close:focus-visible,.watch:focus-visible{outline:3px solid #f7d98f}
+.danger span{display:block;font-size:.57em;letter-spacing:.1em;margin-bottom:4px}
+.danger:disabled{opacity:.7;cursor:wait}
+.signature{font:600 13px/1.3 system-ui,sans-serif;color:#d4be91;margin:19px 0 0}
+#batota{position:fixed;inset:0;z-index:99;display:none;place-items:center;background:#b82220;color:#fff8df;text-align:center;padding:10px;font:950 clamp(54px,17vw,160px)/.9 system-ui,sans-serif;letter-spacing:-.075em;text-shadow:0 7px 0 #611010;touch-action:manipulation}
+#batota.active{display:grid;animation:flash 1.15s ease-in-out 2}
+@keyframes flash{0%,100%{background:#a71918;color:#fff8df}50%{background:#691615;color:#ffe8b5}}
+.overlay{position:fixed;inset:0;z-index:100;background:#0a0d0bea;display:none;place-items:center;padding:20px;overflow:auto}
+.overlay.active{display:grid}
+.dialog{width:min(100%,760px);padding:16px 14px 21px;border:1px solid #91784a;background:#20251d;box-shadow:0 20px 70px #0009;border-radius:16px;text-align:center}
+.dialog h2{margin:0;font-size:clamp(20px,5vw,29px);line-height:1.15}
+.dialog-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px}
+.close{border:1px solid #c5a36d;color:#fff0d2;background:transparent;border-radius:8px;padding:8px 13px;font:600 16px system-ui;cursor:pointer}
+.frame{width:100%;aspect-ratio:16/9;background:#080a08;display:block;border:0;border-radius:8px}
+.watch{display:inline-block;margin-top:12px;padding:12px;color:#ffe3a7;text-decoration:underline;font:600 15px system-ui,sans-serif}
+#error{font:600 14px system-ui;color:#ffd3b9;padding:7px 0;min-height:0}
+#error:empty{display:none}
+@media(min-height:850px){.stage{height:min(54svh,510px)}}
+@media(max-height:650px){main{justify-content:flex-start}.stage{height:42svh;min-height:210px}.signature{margin-top:14px}.danger{min-height:81px}}
+@media(prefers-reduced-motion:reduce){#batota.active{animation:none}.danger{transition:none}}
+</style>
+</head>
+<body>
+<main id="main">
+<div class="ornament" aria-hidden="true">✦ ❄ ✦</div>
+<h1>Operação Doces<br>de Natal</h1>
+<div class="when"><span aria-hidden="true">◷</span> Abertura: <b>24 de dezembro de 2026 · 21h30</b></div>
+<div class="stage">
+<svg id="puppet" viewBox="-110 -119 1342 1530" role="img" aria-label="O João, em boneco de cartão articulado, abana os braços com ar de reprovação.">
+  
+<defs>
+ <clipPath id="bodyCut"><path d="M 0 0 H1122 V275 L729 275 L737 291 Q684 284 679 332 Q680 366 710 385 L712 418 L700 449 L692 478 L687 512 L691 560 L696 609 L776 956 L810 1402 H311 L345 956 L408 609 L415 550 L421 505 L413 473 L400 443 L392 416 L392 384 Q427 371 429 337 Q430 296 399 286 L385 275 H0 Z"/></clipPath>
+ <clipPath id="leftCut"><path d="M0 250 H398 Q435 281 435 330 Q437 367 398 385 L392 420 L384 436 L359 470 L343 500 L297 550 L243 614 L207 675 L181 784 L0 808 Z"/></clipPath>
+ <clipPath id="rightCut"><path d="M1122 250 H726 Q678 281 674 330 Q673 365 712 387 L718 422 L734 444 L760 470 L806 517 L857 568 L916 634 L940 697 L937 798 L1122 808 Z"/></clipPath>
+ <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#f2d394"/><stop offset=".45" stop-color="#b38b51"/><stop offset="1" stop-color="#755334"/></linearGradient>
+ <g id="imageSprite"><image href="./puppet.png" x="0" y="0" width="1122" height="1402" preserveAspectRatio="none"/></g>
+</defs>
+<g stroke="#ecdaaf" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".85">
+ <line id="cordLeft" x1="185" y1="-68" x2="151" y2="623" />
+ <line id="cordRight" x1="937" y1="-68" x2="973" y2="623" />
+ <line x1="561" y1="-68" x2="561" y2="32" />
+</g>
+<g id="leftArm" clip-path="url(#leftCut)"><use href="#imageSprite"/></g>
+<g id="rightArm" clip-path="url(#rightCut)"><use href="#imageSprite"/></g>
+<g clip-path="url(#bodyCut)"><use href="#imageSprite"/></g>
+<g id="leftPin"><circle cx="389" cy="334" r="15" fill="#edce82" stroke="#75532d" stroke-width="3"/><path d="M380 334h18" stroke="#78572e" stroke-width="3" stroke-linecap="round"/></g>
+<g id="rightPin"><circle cx="718" cy="337" r="15" fill="#edce82" stroke="#75532d" stroke-width="3"/><path d="M709 337h18" stroke="#78572e" stroke-width="3" stroke-linecap="round"/></g>
+<g>
+ <rect x="147" y="-89" width="828" height="35" rx="8" fill="url(#wood)" stroke="#dfbd82" stroke-width="2.5"/>
+ <path d="M166 -74H956" stroke="#704e37" opacity=".45" stroke-width="3"/>
+ <circle cx="185" cy="-72" r="6" fill="#4a3722"/><circle cx="561" cy="-72" r="6" fill="#4a3722"/><circle cx="937" cy="-72" r="6" fill="#4a3722"/>
+</g>
+</svg>
+</div>
+<div class="status"><div id="state" aria-live="polite">A confirmar a hora de abertura…</div><div id="countdown" aria-hidden="true"></div></div>
+<button class="danger" id="trigger" type="button"><span>Aperte caso sinta necessidade</span>de comer doces</button>
+<div id="error" role="alert"></div>
+<div class="signature">João Carvalho · PLASMIK</div>
+</main>
+<div id="batota" aria-live="assertive" role="alert">BATOTA!</div>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="videoTitle">
+<div class="dialog"><div class="dialog-top"><h2 id="videoTitle">Prescrição de emergência</h2><button class="close" id="close" type="button" aria-label="Fechar vídeo">Fechar ×</button></div><div id="player"></div><a id="watch" class="watch" target="_blank" rel="noopener noreferrer">Abrir vídeo no YouTube</a></div>
+</div>
+<script>
+(function(){
+const trigger=document.getElementById('trigger'),state=document.getElementById('state'),countdown=document.getElementById('countdown'),batota=document.getElementById('batota'),overlay=document.getElementById('overlay'),closeBtn=document.getElementById('close'),player=document.getElementById('player'),watch=document.getElementById('watch'),error=document.getElementById('error');
+let serverNow=null,started=0,opensAt=0,opening=false,flashTimer;
+const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+function updateClock(data){serverNow=data.now;started=performance.now();opensAt=data.opensAt;drawClock()}
+function drawClock(){if(serverNow===null)return;const remaining=Math.max(0,opensAt-(serverNow+performance.now()-started));
+if(remaining===0){state.textContent='Já podes carregar no botão…';countdown.textContent='';return}
+const sec=Math.ceil(remaining/1000),d=Math.floor(sec/86400),h=Math.floor(sec%86400/3600),m=Math.floor(sec%3600/60),s=sec%60;
+state.textContent='A surpresa ainda está trancada';
+countdown.textContent=(d?d+'d  ':'')+[h,m,s].map(x=>String(x).padStart(2,'0')).join(' : ')}
+async function verifyTime(){
+ const opensAt=Date.parse('2026-12-24T21:30:00Z');
+ if(location.protocol==='file:')return {now:Date.now(),opensAt,open:Date.now()>=opensAt};
+ const url=new URL(location.href);url.searchParams.set('_hora',String(performance.timeOrigin+performance.now()));
+ const res=await fetch(url,{method:'HEAD',cache:'no-store'});
+ if(!res.ok)throw Error('Não foi possível confirmar a hora do servidor.');
+ const now=Date.parse(res.headers.get('Date')||'');
+ if(!Number.isFinite(now))throw Error('Hora do servidor indisponível.');
+ return {now,opensAt,open:now>=opensAt};
+}
+async function status(){try{updateClock(await verifyTime())}catch{if(serverNow===null)state.textContent='Abertura: 24/12/2026 às 21h30 (Portugal)'}}
+function cheat(){clearTimeout(flashTimer);batota.classList.remove('active');void batota.offsetWidth;batota.classList.add('active');flashTimer=setTimeout(()=>{batota.classList.remove('active');trigger.focus({preventScroll:true})},2600)}
+batota.addEventListener('click',()=>{clearTimeout(flashTimer);batota.classList.remove('active');trigger.focus({preventScroll:true})});
+function showVideo(data){const iframe=document.createElement('iframe');iframe.className='frame';iframe.title='Vídeo surpresa de Natal';iframe.src=data.embedUrl;iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen; accelerometer; gyroscope';iframe.setAttribute('allowfullscreen','');iframe.referrerPolicy='strict-origin-when-cross-origin';player.replaceChildren(iframe);watch.href=data.watchUrl;overlay.classList.add('active');document.getElementById('main').inert=true;closeBtn.focus()}
+function hideVideo(){overlay.classList.remove('active');player.replaceChildren();document.getElementById('main').inert=false;trigger.focus()}
+closeBtn.addEventListener('click',hideVideo);overlay.addEventListener('click',e=>{if(e.target===overlay)hideVideo()});window.addEventListener('keydown',e=>{if(e.key==='Escape'){if(overlay.classList.contains('active'))hideVideo();else if(batota.classList.contains('active'))batota.click()}});
+trigger.addEventListener('click',async()=>{if(opening)return;opening=true;trigger.disabled=true;error.textContent='';try{const data=await verifyTime();updateClock(data);if(!data.open){cheat();return}showVideo({embedUrl:'https://www.youtube-nocookie.com/embed/71A2Oh_Zc78?autoplay=1&playsinline=1&rel=0',watchUrl:'https://www.youtube.com/watch?v=71A2Oh_Zc78'})}catch{error.textContent='Não consegui confirmar a hora. Tenta novamente.'}finally{opening=false;trigger.disabled=false}});
+status();setInterval(drawClock,250);setInterval(status,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)status()});
+
+const leftArm=document.getElementById('leftArm'),rightArm=document.getElementById('rightArm'),cordLeft=document.getElementById('cordLeft'),cordRight=document.getElementById('cordRight');
+function arm(el,cord,angle,cx,cy,wx,wy){
+ el.setAttribute('transform','rotate('+angle+' '+cx+' '+cy+')');
+ const a=angle*Math.PI/180,dx=wx-cx,dy=wy-cy;
+ cord.setAttribute('x2',cx+dx*Math.cos(a)-dy*Math.sin(a));
+ cord.setAttribute('y2',cy+dx*Math.sin(a)+dy*Math.cos(a));
+}
+function animate(t){
+ const phase=t/740;
+ const a=motion.matches?46:51+28*Math.sin(phase);
+ const b=motion.matches?-46:-51-28*Math.sin(phase+2.3);
+ arm(leftArm,cordLeft,a,389,334,137,611);
+ arm(rightArm,cordRight,b,718,337,977,611);
+ requestAnimationFrame(animate);
+}
+requestAnimationFrame(animate);
+})();
+</script>
+</body></html>
